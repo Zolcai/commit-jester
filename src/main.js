@@ -6,7 +6,7 @@ const samples = [
  { label: 'Bug squashing', diff: 'diff --git a/src/auth/session.js b/src/auth/session.js\n+++ b/src/auth/session.js\n- return token.expires > Date.now();\n+ if (!token?.expires) return false;\n+ return Number(token.expires) > Date.now();' },
  { label: 'Housekeeping', diff: 'diff --git a/README.md b/README.md\n+++ b/README.md\n+## Setup\n+Document environment variables and scripts.' }
 ];
-function escapeHtml(s) { return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('\"','&quot;').replaceAll(\"'\",'&#39;'); }
+function escapeHtml(s) { return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll(String.fromCharCode(34),'&quot;').replaceAll(String.fromCharCode(39),'&#39;'); }
 function render() {
  const active = state.messages[state.active];
  $('#output-list').innerHTML = state.messages.map((m,i) => '<button class="message-option '+(i===state.active?'selected':'')+'" data-index="'+i+'"><span class="option-number">0'+(i+1)+'</span><span>'+escapeHtml(m.split('\n')[0])+'</span><span class="option-arrow">↗</span></button>').join('');
