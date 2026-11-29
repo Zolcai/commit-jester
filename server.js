@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from 'express';
 import OpenAI from 'openai';
 import path from 'node:path';
@@ -34,5 +35,5 @@ app.post('/api/generate', async (req, res) => {
     res.json({ messages: data.messages.map(x => x.trim()) });
   } catch (error) { console.error(error.message); res.status(502).json({ error: 'AI generation failed. Check your API key and try again.' }); }
 });
-if (process.env.NODE_ENV === 'production') { app.use(express.static(path.join(root, 'dist'))); app.get('*', (req, res) => res.sendFile(path.join(root, 'dist', 'index.html'))); }
+if (process.env.NODE_ENV === 'production') { app.use(express.static(path.join(root, 'dist'))); app.get('/{*splat}', (req, res) => res.sendFile(path.join(root, 'dist', 'index.html'))); }
 app.listen(port, () => console.log('Commit Jester server listening on port ' + port));
