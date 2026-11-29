@@ -1,17 +1,13 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#101014" />
-    <meta name="description" content="Turn messy diffs into delightful Git commit messages. Commit Jester writes the punchline so your history stays clean." />
-    <title>Commit Jester — Your diff, but make it witty.</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
-</html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#101014"><meta name="description" content="Turn Git diffs into witty AI-powered commit messages."><title>Commit Jester — Your diff, but make it witty.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></head><body>
+<div class="shell"><header class="topbar"><div class="brand"><span class="brand-mark">🤡</span><span>COMMIT JESTER<small>YOUR DIFF, BUT MAKE IT WITTY</small></span></div><a class="top-link" href="https://github.com/Zolcai/commit-jester" target="_blank" rel="noreferrer">View on GitHub ↗</a></header>
+<section class="hero"><div class="eyebrow">AI COMMIT WRITER</div><h1>Your diff,<br>but make it <em>witty.</em></h1><p>Paste your Git diff. Get three thoughtful commit messages, with just the right amount of personality.</p></section>
+<main class="workspace"><section class="panel"><div class="panel-head"><span class="panel-title">Your changes</span><span class="step">01 / INPUT</span></div><div class="panel-body">
+<div class="label-row"><label class="field-label" for="diff-input">PASTE A GIT DIFF</label><span class="field-hint">git diff</span></div><textarea id="diff-input" placeholder="Paste the output of git diff here…&#10;&#10;You can also describe what you changed in plain English." spellcheck="false"></textarea><div id="input-error" class="error" role="alert"></div>
+<div class="label-row"><span class="field-label">TRY A SAMPLE</span><button id="sample-button" class="secondary">Random sample ↗</button></div><div id="example-chips" class="chip-row"></div>
+<div class="controls"><label><span class="field-label">TONE</span><select id="tone-select"><option value="witty">Witty</option><option value="professional">Professional</option><option value="chaotic">Chaotic</option><option value="plain">Plain</option></select></label><label><span class="field-label">FORMAT</span><select id="format-select"><option value="conventional">Conventional Commits</option><option value="short">Short</option><option value="descriptive">Descriptive</option></select></label></div>
+<button id="generate-button" class="primary">Generate with AI ↗</button><button id="clear-button" class="secondary">Clear input</button></div></section>
+<section class="panel output-panel"><div class="output-top"><span class="panel-title">The punchlines</span><span class="live-dot">● AI READY</span></div><div class="output-content">
+<div id="output-placeholder" class="output-placeholder"><div><div class="jester-icon">🎭</div><strong>Your next legendary commit awaits.</strong><p>Drop in a diff and let the AI do the wordsmithing.</p></div></div><div id="output-message"></div><div id="output-list" class="output-list"></div><button id="copy-button" class="copy" disabled>Copy message ↗</button></div><div id="stats" class="stats">WAITING FOR YOUR DIFF</div></section></main>
+<footer class="footer"><span>Made for developers who take their commit history seriously-ish.</span><span>BUILT WITH A LITTLE AI MAGIC ✳</span></footer></div><script type="module" src="/src/main.js"></script></body></html>
